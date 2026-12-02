@@ -2,6 +2,7 @@
 set -a fish_function_path /Users/hapham/projects/personal/dot-files/fish/functions/hplib
 
 eval (/opt/homebrew/bin/brew shellenv)
+
 set -x PATH $PATH $HOME/.cargo/bin
 set -x PATH '/Users/hapham/.asdf/installs/python/3.11.6/bin' $PATH
 set -x PATH $PATH '/Users/hapham/.bun/bin'
@@ -10,13 +11,18 @@ set -x PATH $PATH /opt/homebrew/opt/libpq/bin
 set -x PATH $PATH /Users/hapham/mongosh/bin
 set -x PATH $PATH $HOME/.local/bin
 set -x PATH $PATH $HOME/.config/composer/vendor/bin
+set -x PATH /opt/workbrew/bin $PATH
+
+# pnpm
+set -gx PNPM_HOME /Users/hapham/Library/pnpm
+set -gx PATH "$PNPM_HOME" $PATH
 
 set -x LC_AL en_US.UTF-8
 set -x LANG en_US.UTF-8
 set -x GPG_TTY (tty)
 set -x MANPAGER "sh -c 'col -bx | bat -l man -p'"
-
-set -x NVM_DIR "$HOME/.nvm"
+set -x EDITOR (which nvim)
+set -x CLAUDE_CONFIG_DIR "$HOME/.claude"
 
 # Configure less to clear screen after exit and case-insensitive search
 set -x DELTA_PAGER "/opt/homebrew/bin/less -R -i"
@@ -28,12 +34,6 @@ set -x DELTA_NAVIGATE 1 # use n/N to navigate file by file in delta
 set -x AWS_VAULT_KEYCHAIN_NAME login
 set -x AWS_VAULT_KEYCHAIN_NAME 12h
 
-# pnpm
-set -gx PNPM_HOME /Users/hapham/Library/pnpm
-set -gx PATH "$PNPM_HOME" $PATH
-
-fish_vi_key_bindings
-
 abbr -a rl 'source ~/.config/fish/config.fish'
 abbr -a x exit
 abbr -a ef 'nvim ~/projects/dot-files/fish/config.fish'
@@ -41,7 +41,8 @@ abbr -a effn 'nvim ~/.config/fish/functions/'
 abbr -a ea 'nvim ~/.aws'
 abbr -a ls eza
 abbr -a ll eza -l
-abbr -a lt eza --tree -l --level=3
+abbr -a lt eza --tree --level=3
+abbr -a ltl eza --tree -l --level=3
 abbr -a ltg eza --tree -l --git-ignore --level=3
 
 # Git abbreviations
@@ -71,6 +72,8 @@ abbr -a gcma 'git commit -am'
 abbr -a gd 'git diff'
 abbr -a batdiff 'git diff --name-only --diff-filter=d | xargs bat --diff'
 abbr -a r ranger
+abbr -a cln 'nono run --profile nolabs-ai/claude --allow-cwd -- claude'
+abbr -a ompn 'nono run --profile nolabs-ai/omp --allow-cwd -- omp'
 
 abbr -a e nvim
 abbr -a lg lazygit
@@ -104,16 +107,6 @@ bind -M insert \cf forward-char
 bind -M insert \cp history-search-backward
 bind -M insert \cn history-search-forward
 
-# In vi mode, jj to escape insert mode
-# bind -M insert -m default jj backward-char force-repaint
-
-fish_add_path /usr/local/opt/ruby/bin
-fish_add_path /usr/local/go/bin
-set -x GOPATH $HOME/go
-fish_add_path $GOPATH/bin
-
-zoxide init fish --cmd j | source
-
 # Set color for fish command to make it highlighted
 set fish_color_command yellow --bold
 set fish_color_param yellow
@@ -144,9 +137,28 @@ function pre_execution --on-event fish_preexec
     set -g __execution_time (date "+%Y-%m-%d %H:%M:%S")
 end
 
-if status is-interactive
-    # stuff that should only run in an interactive shell
-    tv init fish | source
+# aikido-endpoint-cert-config-start
+# Allow Node.js tooling to trust the SafeChain MITM CA while preserving public roots.
+set -gx NODE_EXTRA_CA_CERTS "/Library/Application Support/AikidoSecurity/EndpointProtection/run/endpoint-protection-node-combined-ca.pem"
+if string match -q -- '*--use-openssl-ca*' "$NODE_OPTIONS"
+  set -e NODE_USE_SYSTEM_CA
+else
+  set -gx NODE_USE_SYSTEM_CA 1
 end
-
-load_nvm >/dev/stderr
+# aikido-endpoint-cert-config-end
+# aikido-endpoint-pip-cert-config-start
+# Allow Python package managers to trust the SafeChain MITM CA while preserving user-provided roots.
+set -gx PIP_CERT "/Library/Application Support/AikidoSecurity/EndpointProtection/run/endpoint-protection-pip-combined-ca.pem"
+set -gx REQUESTS_CA_BUNDLE "/Library/Application Support/AikidoSecurity/EndpointProtection/run/endpoint-protection-pip-combined-ca.pem"
+set -gx POETRY_CERTIFICATES_PYPI_CERT "/Library/Application Support/AikidoSecurity/EndpointProtection/run/endpoint-protection-pip-combined-ca.pem"
+set -gx UV_SYSTEM_CERTS true
+# aikido-endpoint-pip-cert-config-end
+# aikido-endpoint-ruby-cert-config-start
+# Allow Ruby Bundler to trust the SafeChain MITM CA while preserving public roots.
+set -gx BUNDLE_SSL_CA_CERT "/Library/Application Support/AikidoSecurity/EndpointProtection/run/endpoint-protection-ruby-combined-ca.pem"
+# aikido-endpoint-ruby-cert-config-end
+# aikido-endpoint-curl-cert-config-v2-start
+# Allow curl and other OpenSSL-linked tools to trust the SafeChain MITM CA while preserving the system roots.
+set -gx SSL_CERT_FILE "/Library/Application Support/AikidoSecurity/EndpointProtection/run/endpoint-protection-openssl-combined-ca.pem"
+set -gx CURL_CA_BUNDLE "/Library/Application Support/AikidoSecurity/EndpointProtection/run/endpoint-protection-openssl-combined-ca.pem"
+# aikido-endpoint-curl-cert-config-v2-end
