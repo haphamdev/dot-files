@@ -26,7 +26,7 @@ map(
   "n",
   "<leader>fp",
   [[:let @* = expand('%:.')<CR>]],
-  { silent = true, desc = "Copy path of current buffer to clipboard" }
+  { silent = false, desc = "Copy path of current buffer to clipboard" }
 )
 
 -- x to delete a character without saving it in the " register
@@ -43,3 +43,5 @@ map("i", "<up>", "<NOP>")
 map("i", "<down>", "<NOP>")
 map("i", "<left>", "<NOP>")
 map("i", "<right>", "<NOP>")
+map("n", "<leader>ni", [[:Neorg index<CR>]])
+map("n", "<leader>nr", [[:Neorg return<CR>]])
