@@ -263,6 +263,12 @@ pane_gaps = true
 # Accent color for highlights, borders, and navigation UI.
 # Accepts: hex (#89b4fa), named colors (cyan, blue, magenta), or rgb(r,g,b)
 # accent = "red"
+#
+tab_bar_right = [
+  { type = "zoom" },
+  { type = "command", command = "git branch --show-current", interval_seconds = 5, timeout_seconds = 2 },
+]
+tab_bar_right_separator = " | "
 
 # Background notification popup delivery
 agent_panel_sort = "spaces"
