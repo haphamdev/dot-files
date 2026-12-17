@@ -141,3 +141,64 @@ rex.action{
   end,
 }
 rex.bind("f19>p", "open_project")
+
+-- Make the app show a tab. session.focus_window only changes the server's
+-- active window; Rex.app keeps showing its own tab until told to switch.
+local function show_tab(session_id, window_id)
+  rex.session.focus_window{ window_id = window_id }
+  local ok, qerr = pcall(rex.client.queue, "session.select",
+    { session_id = session_id, window_id = window_id })
+  if not ok then error("switching tab failed: " .. tostring(qerr), 0) end
+end
+
+-- Tab picker: fuzzy-pick another tab (Rex "window") in this session.
+rex.action{
+  name  = "switch_tab",
+  title = "Switch Tab…",
+  run = function(ctx, args)
+    local view, err = rex.session.view{}
+    if err ~= nil then error(err, 0) end
+
+    local items = {}
+    for i, w in ipairs(view.windows or {}) do
+      if w.window_id ~= view.active_window_id then
+        table.insert(items, {
+          id = w.window_id,
+          title = (w.label ~= nil and w.label ~= "") and w.label or ("Tab " .. i),
+          detail = tostring(i),
+          icon = "terminal",
+        })
+      end
+    end
+    if #items == 0 then return end
+
+    local target = rex.ui.pick{
+      title       = "Switch tab",
+      placeholder = "Filter tabs",
+      items       = items,
+    }
+    if target == nil then return end
+
+    show_tab(ctx.session_id, target)
+  end,
+}
+rex.bind("f19>t", "switch_tab")
+
+-- Jump back to the previously focused tab, using Rex's own focus history.
+rex.action{
+  name  = "last_tab",
+  title = "Last Tab",
+  run = function(ctx, args)
+    local view, err = rex.session.view{}
+    if err ~= nil then error(err, 0) end
+
+    local res, rerr = rex.call("focus_history.reverse", {
+      session_id    = ctx.session_id,
+      not_window_id = view.active_window_id,
+    })
+    if rerr ~= nil then error(rerr, 0) end
+    if res == nil or not res.reversed then return end -- no earlier tab
+    show_tab(res.session_id or ctx.session_id, res.window_id)
+  end,
+}
+rex.bind("f19>o", "last_tab")
