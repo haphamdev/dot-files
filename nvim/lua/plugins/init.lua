@@ -1,0 +1,17 @@
+-- Plugins
+
+require("plugins.ui")
+require("plugins.copier")
+require("plugins.lualine")
+require("plugins.picker")
+require("plugins.oil")
+require("plugins.treesitter")
+require("plugins.highlights")
+require("plugins.completion")
+require("plugins.pairs")
+require("plugins.lsp")
+require("plugins.format")
+require("plugins.git")
+require("plugins.ai")
+require("plugins.flash")
+require("plugins.whichkey")
