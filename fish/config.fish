@@ -108,8 +108,9 @@ bind -M insert \cp history-search-backward
 bind -M insert \cn history-search-forward
 
 # Set color for fish command to make it highlighted
-set fish_color_command yellow --bold
-set fish_color_param yellow
+# Hex so the terminal theme cannot repaint them: bright orange command, warm cream arguments
+set fish_color_command ff9e64 yellow --bold
+set fish_color_param e0c9a6 white
 
 function add_newlines --on-event fish_postexec
     set -l last_command_status $status
@@ -162,3 +163,6 @@ set -gx BUNDLE_SSL_CA_CERT "/Library/Application Support/AikidoSecurity/Endpoint
 set -gx SSL_CERT_FILE "/Library/Application Support/AikidoSecurity/EndpointProtection/run/endpoint-protection-openssl-combined-ca.pem"
 set -gx CURL_CA_BUNDLE "/Library/Application Support/AikidoSecurity/EndpointProtection/run/endpoint-protection-openssl-combined-ca.pem"
 # aikido-endpoint-curl-cert-config-v2-end
+# Added by OrbStack: command-line tools and integration
+# This won't be added again if you remove it.
+source ~/.orbstack/shell/init2.fish 2>/dev/null || :

@@ -13,7 +13,8 @@ set -g __fish_git_prompt_char_untrackedfiles '?'
 set -g __fish_git_prompt_char_upstream_ahead '↑'
 set -g __fish_git_prompt_char_upstream_behind '↓'
 set -g __fish_git_prompt_char_upstream_equal ''
-set -g __fish_git_prompt_color_branch brmagenta --bold
+# Muted mauve, not bold: the branch stays findable without outshining the command line
+set -g __fish_git_prompt_color_branch 9a88b3 magenta
 set -g __fish_git_prompt_color_dirtystate bryellow
 set -g __fish_git_prompt_color_stagedstate brgreen
 set -g __fish_git_prompt_color_untrackedfiles 7f848e brblack
@@ -37,7 +38,8 @@ function fish_prompt
         printf '%s@%s ' $USER (prompt_hostname)
     end
 
-    set_color --bold brblue
+    set_color normal
+    set_color brblue
     printf '%s' (prompt_pwd -d 1 -D 2)
     set_color normal
 
