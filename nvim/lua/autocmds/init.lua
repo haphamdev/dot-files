@@ -1,5 +1,6 @@
 -- Autocommands
 
+-- All autocmds in this group will be cleared before sourcing to avoid duplication
 local group = vim.api.nvim_create_augroup("user_autocmds", { clear = true })
 
 -- Yanked text flashes briefly
@@ -24,7 +25,7 @@ vim.api.nvim_create_autocmd("WinLeave", {
   end,
 })
 
--- Autosave: write modified files 2 s after the last normal-mode change (u, dd, p, ...)
+-- Autosave: write modified files 2s after the last normal-mode change (u, dd, p, ...)
 -- or after leaving insert mode, and right away when switching buffers or when
 -- Neovim loses focus. Each write runs format-on-save. Only real files: special
 -- buffers like oil (where a write would apply file operations) and help are skipped.
