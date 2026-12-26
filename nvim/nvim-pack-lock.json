@@ -18,7 +18,7 @@
       "src": "https://github.com/stevearc/conform.nvim"
     },
     "copier.nvim": {
-      "rev": "2586dbf4bc241f7a7d519a5078e8642938171be5",
+      "rev": "beb0aaa6a21729ee8dc9157dc4e7dd478fc4814e",
       "src": "https://github.com/haphamdev/copier.nvim"
     },
     "flash.nvim": {
@@ -70,16 +70,20 @@
       "rev": "10fc361835c856ba4233ef5ea135b919bf3dce97",
       "src": "https://github.com/MunifTanjim/nui.nvim"
     },
+    "nvim-dbee": {
+      "rev": "dda517694889a5d238d7aa407403984da9f80cc0",
+      "src": "https://github.com/kndndrj/nvim-dbee"
+    },
     "nvim-highlight-colors": {
       "rev": "e4c7af0211866162d999ce0bdd6a029302e19139",
       "src": "https://github.com/brenoprata10/nvim-highlight-colors"
     },
     "nvim-lspconfig": {
-      "rev": "6658acf2ccc5234cc779207df69e0c82abb6b5f4",
+      "rev": "69e09c3172550c5c345ebdde6e57e9967733c0d9",
       "src": "https://github.com/neovim/nvim-lspconfig"
     },
     "nvim-treesitter": {
-      "rev": "ac130d8d0b6bbcd7e1bb77c350790739557b224b",
+      "rev": "0ea9b65612c28ea189430686c57c37df9b0b9551",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter",
       "version": "'main'"
     },

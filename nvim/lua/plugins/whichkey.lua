@@ -12,6 +12,7 @@ wk.setup({
       { "<leader>a", group = "ai" },
       { "<leader>b", group = "buffer" },
       { "<leader>c", group = "code" },
+      { "<leader>D", group = "database" },
       { "<leader>f", group = "file/find" },
       { "<leader>g", group = "git" },
       { "<leader>s", group = "search" },
