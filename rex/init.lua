@@ -1,6 +1,6 @@
 local rex = rex
 local logger = require("log")
-local log, dump = logger.log, logger.dump
+local dump = logger.dump
 local nvim = require("rex-nvim")
 
 -- Herdr prefix f19: pressing it twice sends f19 to the program.
