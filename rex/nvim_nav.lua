@@ -1,0 +1,1 @@
+/Users/hapham/.local/share/nvim/site/pack/core/opt/rex.nvim/rex/nvim_nav.lua

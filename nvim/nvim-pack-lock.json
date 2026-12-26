@@ -91,6 +91,10 @@
       "rev": "4111fbea7a68b1f64527f3e531f78be895b286ee",
       "src": "https://github.com/stevearc/oil.nvim"
     },
+    "rex.nvim": {
+      "rev": "f54606fb2e385a3beae9ccdb5a0328ad4cb65030",
+      "src": "https://github.com/haphamdev/rex.nvim"
+    },
     "snacks.nvim": {
       "rev": "c3c86b1f7bd0b5da81f04d6a36b137ae50f2f44e",
       "src": "https://github.com/folke/snacks.nvim"

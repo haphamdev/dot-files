@@ -1,7 +1,6 @@
 local rex = rex
 local logger = require("log")
 local dump = logger.dump
-local nvim = require("rex-nvim")
 
 -- Herdr prefix f19: pressing it twice sends f19 to the program.
 rex.bind("f19>f19", "pane.send_key", { key = "f19" })
@@ -24,27 +23,10 @@ rex.bind("resize/down", "pane.resize", { direction = "down" })
 rex.bind("resize/up", "pane.resize", { direction = "up" })
 rex.bind("resize/right", "pane.resize", { direction = "right" })
 
--- Ctrl+hjkl: move between panes, unless the pane runs Neovim. Then the key
--- goes through to Neovim, which can move between its own windows.
--- Key handlers can't queue client actions (pane.focus.*), so move focus with
--- the server method session.focus_direction instead.
-local focus_keys = {
-	["ctrl+h"] = "left",
-	["ctrl+j"] = "down",
-	["ctrl+k"] = "up",
-	["ctrl+l"] = "right",
-}
-
-for key, direction in pairs(focus_keys) do
-	rex.bind(key, function(ctx)
-		local is_nvim = nvim.is_nvim(ctx.block_id)
-		if is_nvim then
-			return false -- let Neovim have the key
-		end
-		pcall(rex.session.focus_direction, { direction = direction })
-		return true
-	end)
-end
+-- Ctrl+hjkl: move between panes, or let Neovim have the key (rex.nvim).
+-- nvim_nav.lua links to the copy vim.pack installs:
+-- ~/.local/share/nvim/site/pack/core/opt/rex.nvim/rex/nvim_nav.lua
+require("nvim_nav")
 
 -- Resize panes, vim-style.
 rex.bind("alt+h", "pane.resize", { direction = "left" })
